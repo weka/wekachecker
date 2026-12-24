@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
 
+from __future__ import annotations
+
 import argparse
 import glob
 import json
@@ -326,7 +328,7 @@ def checker(args):
 #
 #   main
 #
-if __name__ == "__main__":
+def main(argv: list[str] | None = None) -> int | None:
 
     # catch signals like ^C and exit gracefully
     signal_handler = signal_handling()
@@ -352,7 +354,7 @@ if __name__ == "__main__":
                         help="don't just report, but fix any errors if possible")
     parser.add_argument("--version", dest='version', action='store_true', help="display version info")
 
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
 
     if args.version:
         print(f"{progname} version 20250910")
@@ -367,15 +369,14 @@ if __name__ == "__main__":
     register_module("paramiko", logging.ERROR)
     configure_logging(log, args.verbosity)
 
-    try:
-        args.basedir = sys._MEIPASS  # for PyInstaller - this is the temp dir where we are unpacked
-    except AttributeError:
-        pass
-
-    args.basedir = os.path.dirname(sys.argv[0])
+    args.basedir = os.path.dirname(os.path.abspath(__file__))
+    # A pyi_build.sh binary does not bundle scripts.d; it is looked for as before, from argv[0].
+    if not os.path.isdir(os.path.join(args.basedir, "scripts.d")):
+        args.basedir = os.path.dirname(sys.argv[0]) or os.getcwd()
 
     args.cur_dir = os.getcwd()
-    if len(args.basedir) == 0:
-        args.basedir = args.cur_dir
-
     checker(args)
+
+
+if __name__ == "__main__":
+    main()
