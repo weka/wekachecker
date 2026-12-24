@@ -9,7 +9,7 @@ description = "Check whether servers are ready to run WEKA"
 readme = "README.md"
 license = "GPL-3.0-only"
 requires-python = ">=3.15"
-dependencies = ["colorama>=0.4.4", "wekapyutils", "wekalib"]
+dependencies = ["colorama>=0.4.4", "urllib3>=2.8.0", "wekapyutils", "wekalib @ https://github.com/weka/wekalib/releases/download/v1.5.2/wekalib-1.5.2-py3-none-any.whl"]
 
 [project.urls]
 Homepage = "https://github.com/weka/wekachecker"

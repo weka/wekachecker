@@ -4,4 +4,5 @@ colorama>=0.4.4
 pip-chill>=1.0.1
 pyinstaller>=4.10
 wekapyutils
-wekalib
+wekalib @ https://github.com/weka/wekalib/releases/download/v1.5.2/wekalib-1.5.2-py3-none-any.whl
+urllib3>=2.8.0
